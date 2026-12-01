@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eaf2ec">
+<title>YNM ♡ — Money space</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#d979a8">
+<style>
+:root{--bg:#f8f3f5;--surface:#fff;--surface2:#f4e8ef;--text:#352b32;--muted:#897b85;--accent:#b96e91;--accent2:#e5bfd0;--line:#eee3e9;--good:#53846c;--bad:#b85e65;--shadow:0 10px 30px #53344b0c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;transition:.2s}
+body[data-theme="green"]{--bg:#f1f5f1;--surface:#fff;--surface2:#e4eee5;--text:#25352a;--muted:#758579;--accent:#4f8060;--accent2:#bfd5c3;--line:#e0e9e1}
+body[data-theme="black"]{--bg:#111315;--surface:#1d2022;--surface2:#292e30;--text:#f1f3f1;--muted:#a0aaa3;--accent:#b7c7bb;--accent2:#52645a;--line:#353b38;--shadow:0 10px 30px #0004}
+body[data-theme="yellow"]{--bg:#faf7e9;--surface:#fffef8;--surface2:#f4edc9;--text:#39351f;--muted:#89815f;--accent:#b18b21;--accent2:#e7d68e;--line:#eee6c6}
+body[data-theme="lavender"]{--bg:#f5f2fa;--surface:#fff;--surface2:#ebe5f6;--text:#332d40;--muted:#81778e;--accent:#8874b5;--accent2:#d4c9eb;--line:#e9e3f1}
+body[data-theme="pink"]{--bg:#f8f3f5;--surface:#fff;--surface2:#f4e8ef;--text:#352b32;--muted:#897b85;--accent:#b96e91;--accent2:#e5bfd0;--line:#eee3e9}
+body[data-theme="dark"]{--bg:#17151a;--surface:#242129;--surface2:#332c37;--text:#f5eff5;--muted:#b1a5b3;--accent:#d28aad;--accent2:#624357;--line:#39323d;--shadow:0 10px 30px #0003}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
+.app{max-width:1440px;min-height:100vh;margin:auto;padding:24px;display:grid;grid-template-columns:224px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:24px;align-content:start}
+header{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px;padding:0 2px 18px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:58px;height:46px;border-radius:14px;background:var(--accent);display:grid;place-items:center;color:white;font-weight:900;font-size:17px;letter-spacing:-.8px;box-shadow:0 5px 14px color-mix(in srgb,var(--accent) 22%,transparent)}
+h1{font-size:24px;margin:0;letter-spacing:-.8px}.sub{color:var(--muted);font-size:12px}
+.top-actions{display:flex;gap:8px;align-items:center}.iconbtn,.softbtn{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px 14px}.iconbtn{min-width:48px;min-height:44px;font-size:18px}.iconbtn:hover,.softbtn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.nav{grid-column:1;grid-row:2;align-self:start;position:sticky;top:18px;display:flex;flex-direction:column;gap:6px;padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:18px;margin:0;box-shadow:var(--shadow)}
+.nav button{white-space:nowrap;text-align:left;padding:12px 14px;border-radius:11px;background:transparent;color:var(--muted);font-weight:650;transition:.15s}
+.nav button.active{background:var(--surface2);color:var(--accent)}.nav button:hover{background:var(--bg);color:var(--text)}
+.page{display:none;grid-column:2;grid-row:2;min-width:0}.page.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:17px;box-shadow:var(--shadow);min-width:0}
+.span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-6{grid-column:span 6}.span-4{grid-column:span 4}
+.eyebrow{font-size:11px;letter-spacing:1.1px;color:var(--muted);font-weight:750;text-transform:uppercase}
+.big{font-size:clamp(25px,4vw,34px);font-weight:800;letter-spacing:-1px;margin:5px 0}.muted{color:var(--muted)}.small{font-size:12px}.positive{color:var(--good)}.negative{color:var(--bad)}
+.statrow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.pill{padding:5px 9px;border-radius:999px;background:var(--surface2);font-size:11px;color:var(--accent);font-weight:700}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.primary{background:var(--accent);color:white;border-radius:12px;padding:10px 15px;font-weight:700}.secondary{background:var(--surface2);color:var(--accent);border-radius:12px;padding:10px 14px;font-weight:700}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:10px 11px;background:var(--bg);color:var(--text);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:10px 0 5px}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.full{grid-column:1/-1}
+.list{display:flex;flex-direction:column;gap:9px}.item{display:flex;align-items:center;gap:11px;padding:10px;border:1px solid var(--line);border-radius:14px}.item-main{flex:1;min-width:0}.item-title{font-weight:700;overflow-wrap:anywhere}.item-meta{font-size:12px;color:var(--muted)}.amount{font-weight:800;white-space:nowrap}
+.progress{height:9px;background:var(--surface2);border-radius:99px;overflow:hidden;margin:10px 0}.progress>i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:15px}
+.wish-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.wish{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
+.wish img{width:100%;height:130px;object-fit:cover;background:var(--surface2);display:block}.wishbody{padding:11px}
+.monthhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.dayname{text-align:center;font-size:11px;color:var(--muted);padding:6px 0}.day{min-height:78px;border:1px solid var(--line);border-radius:11px;padding:6px;background:var(--surface);font-size:12px;cursor:pointer}
+.day.dim{opacity:.35}.day.today{border:2px solid var(--accent)}.daynum{font-weight:800}.eventdot{display:block;margin-top:4px;background:var(--surface2);color:var(--accent);padding:3px 4px;border-radius:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px}
+.barlist{display:flex;align-items:end;gap:8px;height:150px;padding-top:12px}.barcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:end}.bar{width:100%;max-width:35px;background:var(--accent2);border-radius:7px 7px 2px 2px;min-height:3px}.barlabel{font-size:10px;color:var(--muted)}
+dialog{border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--text);width:min(520px,calc(100% - 24px));padding:20px;box-shadow:0 25px 80px #0003}dialog::backdrop{background:#1d142080}
+.close{float:right;background:var(--surface2);color:var(--text);border-radius:9px;padding:5px 9px}
+footer{grid-column:2;text-align:center;color:var(--muted);font-size:11px;margin-top:28px}
+@media(max-width:760px){.app{display:block;padding:16px 12px 40px}header{margin-bottom:14px;padding-bottom:14px}.nav{position:sticky;top:0;z-index:5;flex-direction:row;overflow:auto;margin-bottom:16px;padding:6px}.nav button{text-align:center;padding:10px 12px}.page{display:none}.page.active{display:block}footer{margin-top:24px}.span-8,.span-6,.span-4{grid-column:span 12}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.day{min-height:65px;padding:4px}.eventdot{font-size:9px}}
+</style>
+</head>
+<body data-theme="pink">
+<div class="app">
+<header>
+ <div class="brand"><div class="logo">YNM</div><div><h1>YNM <span style="color:var(--accent)">♡</span></h1><div class="sub">PERSONAL FINANCE SPACE</div></div></div>
+ <div class="top-actions"><button class="iconbtn" id="themeBtn" type="button" title="Change theme" aria-label="Change theme">◐</button></div>
+</header>
+<nav class="nav" aria-label="Main navigation">
+ <button class="active" data-page="dashboard">⌂ Home</button><button data-page="money">＋ Money</button><button data-page="wishlist">♡ Wishlist</button><button data-page="calendar">▦ Calendar</button><button data-page="reports">▥ Reports</button>
+</nav>
+
+<section id="dashboard" class="page active">
+ <div class="grid">
+  <div class="card span-8">
+   <div class="eyebrow">Available balance</div><div class="big" id="balance">ETB 0.00</div><div class="muted small" id="balanceHint">Your starting balance + money in − money out.</div>
+   <div class="actions" style="margin-top:17px"><button class="primary" onclick="openDialog('incomeDialog')">＋ Add money</button><button class="secondary" onclick="openDialog('expenseDialog')">− Record spending</button></div>
+  </div>
+  <div class="card span-4"><div class="eyebrow">Savings goal</div><div class="big" id="goalAmount">ETB 0</div><div class="muted small" id="goalCaption">Set a target and keep building.</div><div class="progress"><i id="goalBar" style="width:0%"></i></div><div class="actions"><button class="secondary" onclick="openDialog('goalDialog')">Edit goal</button><button class="softbtn" onclick="openDialog('startingDialog')">Set starting money</button></div></div>
+  <div class="card span-4"><div class="eyebrow">Money received</div><div class="big positive" id="incomeTotal">ETB 0</div><div class="small muted">All recorded income</div></div>
+  <div class="card span-4"><div class="eyebrow">Money spent</div><div class="big negative" id="expenseTotal">ETB 0</div><div class="small muted">All recorded spending</div></div>
+  <div class="card span-4"><div class="eyebrow">Wishlist total</div><div class="big" id="wishlistTotal">ETB 0</div><div class="small muted" id="wishlistCount">0 things saved</div></div>
+  <div class="card span-6"><div class="statrow"><div><div class="eyebrow">Daily check-in</div><h3 style="margin:5px 0">How did today go?</h3></div><span class="pill" id="todayDate"></span></div><div class="formgrid"><div><label>Money added today (ETB)</label><input id="dailyAdded" type="number" min="0" placeholder="0"></div><div><label>Money spent today (ETB)</label><input id="dailySpent" type="number" min="0" placeholder="0"></div></div><div class="actions" style="margin-top:12px"><button class="primary" id="saveDaily">Save today's check-in</button></div><p class="small muted" id="dailyStatus">A quick daily snapshot, separate from your transaction history.</p></div>
+  <div class="card span-6"><div class="eyebrow">Coming up</div><h3 style="margin:5px 0 12px">Upcoming plans</h3><div id="upcoming" class="list"></div></div>
+  <div class="card span-12"><div class="statrow"><div><div class="eyebrow">Recent activity</div><h3 style="margin:5px 0 12px">Your money trail</h3></div><button class="softbtn" onclick="go('money')">See all</button></div><div id="recent" class="list"></div></div>
+ </div>
+</section>
+
+<section id="money" class="page">
+ <div class="grid">
+  <div class="card span-12"><div class="statrow"><div><div class="eyebrow">Money manager</div><h2 style="margin:4px 0">Every birr has a place.</h2><div class="small muted">Add money whenever you receive it — allowance, gifts, one-offs, or anything else.</div></div><div class="actions"><button class="primary" onclick="openDialog('incomeDialog')">＋ Add money</button><button class="secondary" onclick="openDialog('expenseDialog')">− Add spending</button></div></div></div>
+  <div class="card span-12"><div class="statrow"><h3 style="margin:0">Transactions</h3><select id="transactionFilter" style="width:auto"><option value="all">Everything</option><option value="income">Money in</option><option value="expense">Spending</option></select></div><div id="transactions" class="list" style="margin-top:13px"></div></div>
+ </div>
+</section>
+
+<section id="wishlist" class="page">
+ <div class="grid">
+  <div class="card span-12"><div class="statrow"><div><div class="eyebrow">Wishlist</div><h2 style="margin:4px 0">Things I'm saving for ♡</h2><div class="small muted">Add a picture, price, priority, and keep track of what you've bought.</div></div><button class="primary" onclick="openDialog('wishDialog')">＋ Add wish</button></div></div>
+  <div class="card span-12"><div class="statrow"><h3 style="margin:0">Your list</h3><select id="wishFilter" style="width:auto"><option value="all">All items</option><option value="active">Still wanted</option><option value="bought">Purchased</option></select></div><div id="wishGrid" class="wish-grid" style="margin-top:14px"></div></div>
+ </div>
+</section>
+
+<section id="calendar" class="page">
+ <div class="grid">
+  <div class="card span-12"><div class="eyebrow">Plans & expenses</div><h2 style="margin:4px 0">Your money calendar</h2><div class="small muted">Add events, birthdays, trips, school needs, or anything you'll need to spend money on.</div></div>
+  <div class="card span-8"><div class="monthhead"><button class="softbtn" id="prevMonth">‹</button><h3 id="monthTitle" style="margin:0"></h3><button class="softbtn" id="nextMonth">›</button></div><div class="calendar" id="calendarGrid"></div></div>
+  <div class="card span-4"><div class="statrow"><h3 style="margin:0">Selected day</h3><button class="secondary" onclick="openDialog('eventDialog')">＋ Event</button></div><p id="selectedDateLabel" class="small muted"></p><div id="dayEvents" class="list"></div></div>
+  <div class="card span-12"><div class="eyebrow">Planned spending</div><div class="big" id="plannedTotal">ETB 0</div><div class="small muted">Total estimated cost of upcoming events.</div></div>
+ </div>
+</section>
+
+<section id="reports" class="page">
+ <div class="grid">
+  <div class="card span-12"><div class="eyebrow">Your overview</div><h2 style="margin:4px 0">Money report</h2><div class="small muted">A simple look at where your money is going.</div></div>
+  <div class="card span-6"><div class="eyebrow">Total money in</div><div class="big positive" id="reportIn">ETB 0</div></div>
+  <div class="card span-6"><div class="eyebrow">Total money out</div><div class="big negative" id="reportOut">ETB 0</div></div>
+  <div class="card span-12"><h3 style="margin-top:0">Last 7 days</h3><div class="barlist" id="weeklyChart"></div><div class="small muted" style="margin-top:10px">Bars show daily net activity (money received and spent combined).</div></div>
+  <div class="card span-12"><h3 style="margin-top:0">Backup & privacy</h3><p class="small muted">Your data is saved in this browser on this device. Export a backup regularly, especially before clearing browser data or changing phones.</p><div class="actions"><button class="primary" id="backupBtn">Export my data</button><label class="secondary" style="display:inline-flex;align-items:center;cursor:pointer;margin:0">Import backup<input id="importFile" type="file" accept="application/json" hidden></label><button class="softbtn" id="resetBtn">Reset app data</button></div></div>
+ </div>
+</section>
+<footer>YNM ♡ · your personal money space.</footer>
+</div>
+
+<dialog id="incomeDialog"><button class="close" onclick="closeDialog('incomeDialog')">✕</button><h2>Add money</h2><div class="formgrid">
+<div class="full"><label>Amount (ETB) *</label><input id="inAmount" type="number" min="0.01" step="0.01" placeholder="e.g. 200"></div>
+<div><label>Where from?</label><select id="inSource"><option>Allowance</option><option>Gift</option><option>One-time money</option><option>Saved money</option><option>Work / side income</option><option>Other</option></select></div>
+<div><label>How often?</label><select id="inFrequency"><option>One-time</option><option>Daily</option><option>Weekly</option><option>Monthly</option><option>Occasionally</option></select></div>
+<div><label>Date</label><input id="inDate" type="date"></div><div><label>Note (optional)</label><input id="inNote" placeholder="What was it for?"></div></div><button class="primary" style="width:100%;margin-top:15px" onclick="addIncome()">Save money received</button></dialog>
+
+<dialog id="expenseDialog"><button class="close" onclick="closeDialog('expenseDialog')">✕</button><h2>Record spending</h2><div class="formgrid">
+<div class="full"><label>Amount (ETB) *</label><input id="exAmount" type="number" min="0.01" step="0.01" placeholder="e.g. 75"></div>
+<div><label>Category</label><select id="exCategory"><option>Food</option><option>Transport</option><option>School</option><option>Personal care</option><option>Clothing</option><option>Gifts</option><option>Events</option><option>Other</option></select></div>
+<div><label>Date</label><input id="exDate" type="date"></div>
+<div class="full"><label>What did you spend it on?</label><input id="exNote" placeholder="e.g. lunch, notebook, taxi"></div></div><button class="primary" style="width:100%;margin-top:15px" onclick="addExpense()">Save spending</button></dialog>
+
+<dialog id="wishDialog"><button class="close" onclick="closeDialog('wishDialog')">✕</button><h2>Add to wishlist ♡</h2><div class="formgrid">
+<div class="full"><label>Item name *</label><input id="wishName" placeholder="What do you want to buy?"></div>
+<div><label>Estimated price (ETB) *</label><input id="wishPrice" type="number" min="0" step="0.01" placeholder="0"></div>
+<div><label>Priority</label><select id="wishPriority"><option>Must have</option><option>Important</option><option>Just want</option></select></div>
+<div><label>Target date (optional)</label><input id="wishDate" type="date"></div>
+<div><label>Photo (optional)</label><input id="wishImage" type="file" accept="image/*"></div>
+<div class="full"><label>Notes (optional)</label><input id="wishNote" placeholder="Color, size, details..."></div>
+</div><p class="small muted">Tip: smaller pictures work best and stay stored on this device.</p><button class="primary" style="width:100%;margin-top:8px" onclick="addWish()">Add to my wishlist</button></dialog>
+
+<dialog id="eventDialog"><button class="close" onclick="closeDialog('eventDialog')">✕</button><h2>Add calendar event</h2><div class="formgrid">
+<div class="full"><label>Event name *</label><input id="eventName" placeholder="e.g. Birthday, school trip"></div>
+<div><label>Date *</label><input id="eventDate" type="date"></div>
+<div><label>Estimated spending (ETB)</label><input id="eventCost" type="number" min="0" step="0.01" placeholder="0"></div>
+<div><label>Category</label><select id="eventCategory"><option>Personal</option><option>School</option><option>Family</option><option>Friends</option><option>Travel</option><option>Other</option></select></div>
+<div><label>Reminder note</label><input id="eventNote" placeholder="What should you remember?"></div></div><button class="primary" style="width:100%;margin-top:15px" onclick="addEvent()">Save event</button></dialog>
+
+<dialog id="startingDialog"><button class="close" onclick="closeDialog('startingDialog')">✕</button><h2>Starting money</h2><p class="small muted">Enter the savings or cash you already have before using YNM. This is counted once as your opening balance.</p><label>Current savings / starting balance (ETB)</label><input id="openingInput" type="number" min="0" step="0.01" placeholder="e.g. 1200"><button class="primary" style="width:100%;margin-top:15px" onclick="saveOpening()">Save starting balance</button></dialog><dialog id="goalDialog"><button class="close" onclick="closeDialog('goalDialog')">✕</button><h2>Savings goal</h2><label>What are you saving toward?</label><input id="goalNameInput" placeholder="e.g. New books"><label>Target amount (ETB)</label><input id="goalInput" type="number" min="0" placeholder="5000"><button class="primary" style="width:100%;margin-top:15px" onclick="saveGoal()">Save goal</button></dialog>
+
+<script>
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toISOString().slice(0,10);
+const fmt=n=>'ETB '+Number(n||0).toLocaleString('en-ET',{minimumFractionDigits:2,maximumFractionDigits:2});
+const makeId=()=>('id-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fresh=()=>({opening:0,goal:0,goalName:'My savings goal',transactions:[],wishes:[],events:[],daily:{},theme:'green'});
+let data;
+try{data=JSON.parse(localStorage.getItem('ynm-data-v1'))||fresh()}catch{data=fresh()}
+data={...fresh(),...(data||{})};
+data.transactions=Array.isArray(data.transactions)?data.transactions:[];
+data.wishes=Array.isArray(data.wishes)?data.wishes:[];
+data.events=Array.isArray(data.events)?data.events:[];
+data.daily=(data.daily&&typeof data.daily==='object')?data.daily:{};
+let viewDate=new Date();let selectedDate=today();
+function save(){try{localStorage.setItem('ynm-data-v1',JSON.stringify(data))}catch(e){console.warn('YNM could not save in this browser session.',e)}render()}
+function sum(type){return data.transactions.filter(t=>t.type===type).reduce((s,t)=>s+Number(t.amount),0)}
+function balance(){return Number(data.opening||0)+sum('income')-sum('expense')}
+function dateLabel(d){return new Date(d+'T12:00:00').toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'})}
+function go(page){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page==='calendar')renderCalendar()}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
+function openDialog(id){if(id==='startingDialog')$('openingInput').value=data.opening||0;if(id==='eventDialog')$('eventDate').value=selectedDate;if(id==='goalDialog'){$('goalInput').value=data.goal||'';$('goalNameInput').value=data.goalName||''}$(id).showModal()}
+function closeDialog(id){$(id).close()}
+function addIncome(){let amount=+$('inAmount').value;if(!(amount>0))return alert('Enter an amount greater than zero.');data.transactions.unshift({id:makeId(),type:'income',amount,source:$('inSource').value,frequency:$('inFrequency').value,date:$('inDate').value||today(),note:$('inNote').value.trim()});$('inAmount').value='';$('inNote').value='';closeDialog('incomeDialog');save()}
+function addExpense(){let amount=+$('exAmount').value;if(!(amount>0))return alert('Enter an amount greater than zero.');data.transactions.unshift({id:makeId(),type:'expense',amount,category:$('exCategory').value,date:$('exDate').value||today(),note:$('exNote').value.trim()});$('exAmount').value='';$('exNote').value='';closeDialog('expenseDialog');save()}
+async function addWish(){let name=$('wishName').value.trim(),price=+$('wishPrice').value;if(!name||!(price>=0))return alert('Add an item name and a valid price.');let file=$('wishImage').files[0],image='';if(file){if(file.size>1200000)return alert('Please choose an image under 1.2 MB.');image=await new Promise((res,rej)=>{let r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file)})}data.wishes.unshift({id:makeId(),name,price,priority:$('wishPriority').value,date:$('wishDate').value,note:$('wishNote').value.trim(),image,bought:false});['wishName','wishPrice','wishDate','wishNote','wishImage'].forEach(id=>$(id).value='');closeDialog('wishDialog');save()}
+function addEvent(){let name=$('eventName').value.trim(),date=$('eventDate').value;if(!name||!date)return alert('Add an event name and date.');data.events.push({id:makeId(),name,date,cost:+$('eventCost').value||0,category:$('eventCategory').value,note:$('eventNote').value.trim()});$('eventName').value='';$('eventCost').value='';$('eventNote').value='';closeDialog('eventDialog');save()}
+function saveOpening(){data.opening=+$('openingInput').value||0;closeDialog('startingDialog');save()}
+function saveGoal(){data.goal=+$('goalInput').value||0;data.goalName=$('goalNameInput').value.trim()||'My savings goal';closeDialog('goalDialog');save()}
+function delTransaction(id){if(confirm('Delete this transaction?')){data.transactions=data.transactions.filter(t=>t.id!==id);save()}}
+function delWish(id){if(confirm('Remove this wishlist item?')){data.wishes=data.wishes.filter(w=>w.id!==id);save()}}
+function delEvent(id){if(confirm('Delete this event?')){data.events=data.events.filter(e=>e.id!==id);save()}}
+function render(){let bal=balance(),inc=sum('income'),out=sum('expense'),goal=data.goal||0; $('balance').textContent=fmt(bal);$('incomeTotal').textContent=fmt(inc);$('expenseTotal').textContent=fmt(out);$('reportIn').textContent=fmt(inc);$('reportOut').textContent=fmt(out);$('goalAmount').textContent=fmt(goal);$('goalCaption').textContent=data.goalName+' · '+fmt(Math.max(0,Math.min(bal,goal)))+' saved toward target';$('goalBar').style.width=(goal?Math.max(0,Math.min(100,bal/goal*100)):0)+'%';$('wishlistTotal').textContent=fmt(data.wishes.filter(w=>!w.bought).reduce((s,w)=>s+w.price,0));$('wishlistCount').textContent=data.wishes.filter(w=>!w.bought).length+' things still wanted';$('todayDate').textContent=dateLabel(today());let daily=data.daily[today()];$('dailyAdded').value=daily?.added??'';$('dailySpent').value=daily?.spent??'';$('dailyStatus').textContent=daily?'Saved today · '+fmt(daily.added)+' added · '+fmt(daily.spent)+' spent · net '+fmt(daily.added-daily.spent):'A quick daily snapshot, separate from your transaction history.';
+let upcoming=data.events.filter(e=>e.date>=today()).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,4);$('upcoming').innerHTML=upcoming.length?upcoming.map(e=>`<div class="item"><div class="item-main"><div class="item-title">${esc(e.name)}</div><div class="item-meta">${dateLabel(e.date)} · ${esc(e.category)}</div></div><b class="amount">${fmt(e.cost)}</b></div>`).join(''):'<div class="empty">No upcoming plans yet. Add an event in your calendar.</div>';
+let recent=data.transactions.slice(0,5);$('recent').innerHTML=recent.length?recent.map(transactionHTML).join(''):'<div class="empty">Your activity will show up here.</div>';
+let filter=$('transactionFilter').value;let tx=data.transactions.filter(t=>filter==='all'||t.type===filter);$('transactions').innerHTML=tx.length?tx.map(transactionHTML).join(''):'<div class="empty">No transactions in this view yet.</div>';
+let wf=$('wishFilter').value,ws=data.wishes.filter(w=>wf==='all'||(wf==='bought'?w.bought:!w.bought));$('wishGrid').innerHTML=ws.length?ws.map(w=>`<article class="wish">${w.image?`<img src="${w.image}" alt="${esc(w.name)}">`:'<div style="height:130px;display:grid;place-items:center;background:var(--surface2);font-size:38px;color:var(--accent)">♡</div>'}<div class="wishbody"><div class="item-title">${esc(w.name)}</div><div class="amount" style="margin:4px 0">${fmt(w.price)}</div><div class="item-meta">${esc(w.priority)}${w.date?' · '+dateLabel(w.date):''}</div>${w.note?`<p class="small muted">${esc(w.note)}</p>`:''}<div class="actions"><button class="secondary" onclick="toggleBought('${w.id}')">${w.bought?'Mark wanted':'Mark purchased'}</button><button class="softbtn" onclick="delWish('${w.id}')">Remove</button></div></div></article>`).join(''):'<div class="empty" style="grid-column:1/-1">Your wishlist is waiting for its first item. ♡</div>';
+$('plannedTotal').textContent=fmt(data.events.filter(e=>e.date>=today()).reduce((s,e)=>s+e.cost,0));renderCalendar();renderChart();document.body.dataset.theme=data.theme||'green'}
+function transactionHTML(t){let income=t.type==='income';return `<div class="item"><div class="logo" style="width:38px;height:38px;border-radius:12px">${income?'＋':'−'}</div><div class="item-main"><div class="item-title">${esc(income?(t.source||'Money received'):(t.category||'Spending'))}</div><div class="item-meta">${dateLabel(t.date)}${t.note?' · '+esc(t.note):''}${income&&t.frequency?' · '+esc(t.frequency):''}</div></div><div class="amount ${income?'positive':'negative'}">${income?'+':'−'}${fmt(t.amount)}</div><button class="softbtn" onclick="delTransaction('${t.id}')">×</button></div>`}
+function toggleBought(id){let w=data.wishes.find(x=>x.id===id);if(w){w.bought=!w.bought;save()}}
+$('saveDaily').onclick=()=>{let added=+$('dailyAdded').value||0,spent=+$('dailySpent').value||0;data.transactions=data.transactions.filter(t=>!(t.date===today()&&t.dailyCheckin));if(added>0)data.transactions.unshift({id:makeId(),type:'income',amount:added,source:'Daily check-in',frequency:'Daily',date:today(),note:'Daily money added',dailyCheckin:true});if(spent>0)data.transactions.unshift({id:makeId(),type:'expense',amount:spent,category:'Daily spending',date:today(),note:'Daily spending check-in',dailyCheckin:true});data.daily[today()]={added,spent};save()};
+$('transactionFilter').onchange=render;$('wishFilter').onchange=render;
+const themeOrder=['green','black','yellow','lavender','pink','dark'];
+function applyTheme(){let t=data.theme||'green';if(!themeOrder.includes(t))t='green';data.theme=t;document.body.dataset.theme=t;$('themeBtn').textContent=({'green':'🌿','black':'◐','yellow':'☀','lavender':'✿','pink':'♡','dark':'☾'}[t]||'◐');$('themeBtn').title='Theme: '+t+' · tap to change'}
+$('themeBtn').onclick=()=>{let i=themeOrder.indexOf(data.theme||'green');data.theme=themeOrder[(i+1)%themeOrder.length];applyTheme();save()};
+
+function renderCalendar(){let y=viewDate.getFullYear(),m=viewDate.getMonth();$('monthTitle').textContent=viewDate.toLocaleDateString(undefined,{month:'long',year:'numeric'});let first=new Date(y,m,1),start=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate(),prevDays=new Date(y,m,0).getDate(),html=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<div class="dayname">${x}</div>`).join('');for(let i=0;i<42;i++){let n=i-start+1,dt,dim=false;if(n<1){dt=new Date(y,m-1,prevDays+n);dim=true}else if(n>days){dt=new Date(y,m+1,n-days);dim=true}else dt=new Date(y,m,n);let key=dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');let ev=data.events.filter(e=>e.date===key);html+=`<div class="day ${dim?'dim':''} ${key===today()?'today':''}" onclick="selectDay('${key}')"><div class="daynum">${dt.getDate()}</div>${ev.slice(0,2).map(e=>`<span class="eventdot">${esc(e.name)}</span>`).join('')}</div>`} $('calendarGrid').innerHTML=html;$('selectedDateLabel').textContent=dateLabel(selectedDate);let events=data.events.filter(e=>e.date===selectedDate);$('dayEvents').innerHTML=events.length?events.map(e=>`<div class="item"><div class="item-main"><div class="item-title">${esc(e.name)}</div><div class="item-meta">${esc(e.category)}${e.note?' · '+esc(e.note):''}</div><b class="amount">${fmt(e.cost)}</b></div><button class="softbtn" onclick="delEvent('${e.id}')">×</button></div>`).join(''):'<div class="empty">Nothing planned for this day.</div>'}
+function selectDay(d){selectedDate=d;renderCalendar()}
+$('prevMonth').onclick=()=>{viewDate.setMonth(viewDate.getMonth()-1);renderCalendar()};$('nextMonth').onclick=()=>{viewDate.setMonth(viewDate.getMonth()+1);renderCalendar()};
+function renderChart(){let days=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let key=d.toISOString().slice(0,10),inV=data.transactions.filter(t=>t.date===key&&t.type==='income').reduce((s,t)=>s+t.amount,0),outV=data.transactions.filter(t=>t.date===key&&t.type==='expense').reduce((s,t)=>s+t.amount,0);days.push({key,label:d.toLocaleDateString(undefined,{weekday:'short'}),v:inV+outV})}let max=Math.max(1,...days.map(x=>x.v));$('weeklyChart').innerHTML=days.map(d=>`<div class="barcol"><div class="bar" style="height:${Math.max(3,d.v/max*100)}%"></div><div class="barlabel">${d.label}</div></div>`).join('')}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ynm-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)}
+$('backupBtn').onclick=exportData;
+$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let imported=JSON.parse(await f.text());if(!imported.transactions||!imported.wishes||!imported.events)throw Error();if(confirm('Import this backup? It will replace the data currently on this device.')){data=imported;save()}}catch{alert('That file does not look like a YNM backup.')}e.target.value=''};
+$('resetBtn').onclick=()=>{if(confirm('This will erase all YNM data saved in this browser. Export a backup first if you want to keep it.')){data=fresh();save()}};
+['inDate','exDate'].forEach(id=>$(id).value=today());$('eventDate').value=today();applyTheme();render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body></html>
